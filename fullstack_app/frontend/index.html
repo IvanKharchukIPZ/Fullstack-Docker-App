@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>My Docker App</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .item { padding: 10px; border-bottom: 1px solid #ccc; }
+        .done { text-decoration: line-through; color: green; }
+    </style>
+</head>
+<body>
+    <h1>Список завдань (з PostgreSQL)</h1>
+    <div id="list">Завантаження...</div>
+
+    <script>
+        fetch('http://localhost:3000/api/todos')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('list');
+                list.innerHTML = data.map(todo => `
+                    <div class="item ${todo.completed ? 'done' : ''}">
+                        ${todo.task}
+                    </div>
+                `).join('');
+            })
+            .catch(err => {
+                document.getElementById('list').innerHTML = "Помилка з'єднання з API";
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
